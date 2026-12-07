@@ -35,17 +35,74 @@ const foodNotes = [
 const calendarDays = Array.from({ length: 31 }, (_, index) => index + 1);
 const ateDays = new Set([3, 6, 8, 12, 16, 21, 24, 28]);
 
-function DoodleBowl() {
+function CuteCat({ pose = "fish", className = "" }: { pose?: "fish" | "wave" | "peek"; className?: string }) {
   return (
-    <svg aria-label="微笑餐碗手繪插畫" className="bowl-doodle" role="img" viewBox="0 0 180 160">
-      <path d="M43 77c0 29 20 51 47 51s47-22 47-51H43Z" fill="#FBF7EA" stroke="#2B1B12" strokeWidth="3" />
-      <path d="M50 78c7-18 22-27 40-27s34 9 41 27" fill="#E5B278" stroke="#2B1B12" strokeLinecap="round" strokeWidth="3" />
-      <path d="M66 71c5-12 12-19 22-22M103 51c8 4 13 10 16 18" fill="none" stroke="#2B1B12" strokeLinecap="round" strokeWidth="3" />
-      <circle cx="75" cy="93" r="3.5" fill="#2B1B12" />
-      <circle cx="105" cy="93" r="3.5" fill="#2B1B12" />
-      <path d="M82 104q8 8 16 0" fill="none" stroke="#D97B38" strokeLinecap="round" strokeWidth="3" />
-      <path d="m130 35 8-10M138 40l11-4M45 42 8 3M43 51l-10 2" fill="none" stroke="#2B1B12" strokeLinecap="round" strokeWidth="3" />
-      <path d="M62 128h56l-7 12H69Z" fill="#9AA667" stroke="#2B1B12" strokeLinejoin="round" strokeWidth="3" />
+    <svg aria-label="抱著小魚的可愛橘貓插畫" className={`cute-cat ${className}`} role="img" viewBox="0 0 220 210">
+      <g fill="none" stroke="#76513c" strokeLinecap="round" strokeLinejoin="round" strokeWidth="3">
+        <path d="M177 144c32-5 31 42 8 43-14 0-18-12-9-20" fill="#e9b36f" />
+        <path d="M174 157c9 1 15 6 17 13" />
+        <path d="M57 92C38 70 40 30 56 22l24 21c20-10 45-9 64 1l23-23c17 8 20 51 3 73 8 28-1 60-20 75-17 14-70 13-89-2-18-15-25-48-4-75Z" fill="#efbd79" />
+        <path d="m54 27 5 29 21-13M165 26l-3 31-18-13" fill="#f8dbc0" />
+        <path d="M84 37c2 7 0 14-3 20M101 33c3 8 2 17 0 23M119 35c3 7 3 15 1 21" />
+        <path d="M65 70c8 4 13 5 20 4M150 70c-8 4-13 5-20 4" />
+        <circle cx="81" cy="83" r="4" fill="#76513c" stroke="none" />
+        <circle cx="143" cy="83" r="4" fill="#76513c" stroke="none" />
+        <ellipse cx="67" cy="100" rx="13" ry="7" fill="#ef917f" stroke="none" />
+        <ellipse cx="157" cy="100" rx="13" ry="7" fill="#ef917f" stroke="none" />
+        <path d="m107 94 6-3 6 3-6 6Z" fill="#f5a3a0" />
+        <path d="M113 100c-1 8-11 10-14 3M113 100c1 8 11 10 14 3" />
+        <path d="M55 91 30 85M56 99l-28 4M168 91l25-7M169 100l28 4" />
+        {pose === "fish" && (
+          <>
+            <path d="M74 127c-4 19 7 35 24 39M152 127c4 19-7 35-24 39" fill="#efbd79" />
+            <path d="M92 130c9-13 34-13 43 0l-8 12 8 12c-9 12-34 12-43 0l8-12Z" fill="#8fb7bb" />
+            <circle cx="123" cy="137" r="2" fill="#76513c" stroke="none" />
+            <path d="m105 133 5 5-5 5M118 146l5 5-5 5" />
+          </>
+        )}
+        {pose === "wave" && (
+          <>
+            <path d="M76 129c-8 24-3 48 10 58M149 129c3 23 1 44-8 58" fill="#efbd79" />
+            <path d="M149 132c21-13 20-34 8-37-10-2-12 13-7 22" fill="#efbd79" />
+            <path d="M84 145c19 12 39 13 58 0v42H84Z" fill="#f6e8d0" />
+            <path d="m92 146 20 18 23-18" />
+            <path d="M102 167c-14-13-26 5-10 13 9 5 16-1 20-8 5 8 14 13 22 7 14-10-1-27-13-12" fill="#e99a9b" />
+          </>
+        )}
+        {pose === "peek" && (
+          <>
+            <path d="M58 130h110v54H58Z" fill="#f8eedb" />
+            <path d="M78 125c-10 0-14 13-5 20 10 8 21-2 22-13M148 125c10 0 14 13 5 20-10 8-21-2-22-13" fill="#efbd79" />
+          </>
+        )}
+        <path d="m44 148-11-8m4 14-12 1M178 142l10-10m-5 17 13-1" />
+      </g>
+      <g stroke="#76513c" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5">
+        <path d="M37 165c-7-12-5-27 2-35 7 9 9 20 6 31" fill="#91a275" />
+        <path d="M34 165c-8-4-15-2-20 5 8 4 15 3 21-1M42 165c8-5 16-3 21 3-7 5-15 5-21 1" fill="#91a275" />
+        <path d="M185 142c-3-13 2-25 10-31 5 11 4 21-2 31" fill="#91a275" />
+        <path d="M186 144c9-5 18-2 22 5-9 4-16 2-22-1" fill="#91a275" />
+        <circle cx="28" cy="126" r="9" fill="#f3b073" />
+        <circle cx="28" cy="126" r="3" fill="#f9e7b7" stroke="none" />
+        <circle cx="194" cy="101" r="9" fill="#e99a9b" />
+        <circle cx="194" cy="101" r="3" fill="#f9e7b7" stroke="none" />
+      </g>
+    </svg>
+  );
+}
+
+function CatFace({ className = "" }: { className?: string }) {
+  return (
+    <svg aria-hidden="true" className={`cat-face ${className}`} viewBox="0 0 80 70">
+      <g stroke="#76513c" strokeLinecap="round" strokeLinejoin="round" strokeWidth="3">
+        <path d="m14 29 3-21 17 13c5-2 10-2 15 0L65 8l1 22c6 18-4 32-26 32S8 47 14 29Z" fill="#efbd79" />
+        <path d="m19 13 3 14 11-6M61 13l-2 14-10-6" fill="#f8dbc0" />
+        <circle cx="29" cy="35" r="2.5" fill="#76513c" stroke="none" />
+        <circle cx="52" cy="35" r="2.5" fill="#76513c" stroke="none" />
+        <ellipse cx="22" cy="43" rx="7" ry="4" fill="#ef917f" stroke="none" />
+        <ellipse cx="59" cy="43" rx="7" ry="4" fill="#ef917f" stroke="none" />
+        <path d="m37 42 4-2 4 2-4 4ZM41 46c-2 6-8 5-9 1M41 46c2 6 8 5 9 1M15 38 4 35M15 44 3 47M66 38l11-3M66 44l11 3" fill="none" />
+      </g>
     </svg>
   );
 }
@@ -96,7 +153,12 @@ function SplashPhone() {
         <p>把每一口真心話，釘進你的私人地圖</p>
       </div>
       <div className="sketch-illustration">
-        <DoodleBowl />
+        <div className="hero-cat-wrap">
+          <span className="meow-bubble">meow</span>
+          <span className="flower flower-one">✿</span>
+          <span className="flower flower-two">✿</span>
+          <CuteCat pose="fish" />
+        </div>
         <div className="book-stack">
           <div className="book-tier amber"><span>01</span> 拍照自動定位</div>
           <div className="book-tier tan"><span>02</span> 30 秒私密短評</div>
@@ -132,13 +194,14 @@ function MapPhone() {
             </button>
           ))}
         </div>
-        <div className="sketch-map-box">
+          <div className="sketch-map-box">
           <div className="map-road road-one" />
           <div className="map-road road-two" />
           <div className="map-water" />
           <div className="sketch-pin pin-one"><span>🥐</span> 赤峰肉桂捲</div>
           <div className="sketch-pin pin-two active-pin"><span>🥟</span> 師大生煎包</div>
           <button className="map-locate" aria-label="定位到目前位置">◎</button>
+          <CuteCat className="map-peek-cat" pose="peek" />
         </div>
         <div className="list-heading">
           <strong>最近吃過的筆記</strong>
@@ -149,7 +212,7 @@ function MapPhone() {
         </div>
       </div>
       <div className="cat-footer">
-        <span className="cat-copy"><b>／ᐠ｡ꞈ｡ᐟ＼</b> 吃貨貓：今天吃哪家？</span>
+        <span className="cat-copy"><CatFace /> <b>吃貨貓：</b>今天吃哪家？</span>
         <button>＋ 記一筆</button>
       </div>
     </PhoneShell>
@@ -189,11 +252,7 @@ function CalendarPhone() {
           </div>
         </div>
         <div className="journal-card">
-          <div className="journal-art" aria-hidden="true">
-            <span>✦</span>
-            <div>12</div>
-            <i />
-          </div>
+          <div className="journal-art" aria-hidden="true"><CatFace /><span>✦</span></div>
           <div>
             <strong>本月解鎖 5 間新餐廳！</strong>
             <p>點擊日期查看當天食物拍立得</p>
@@ -227,7 +286,7 @@ function DesktopShowcase() {
   return (
     <div className="desktop-sketch-frame">
       <header className="desktop-topbar">
-        <div className="desktop-brand"><span>◉</span> FoodLog <b>食光手帳</b></div>
+        <div className="desktop-brand"><CatFace /><span>FoodLog</span> <b>食光手帳</b></div>
         <div className="desktop-search">⌕　搜尋店家、區域或料理</div>
         <button className="avatar">YU</button>
       </header>
@@ -280,6 +339,10 @@ function DesktopShowcase() {
             </button>
           ))}
           <div className="map-controls"><button>＋</button><button>−</button></div>
+          <div className="desktop-cat-card">
+            <span>今日還有好多美味等你發現！</span>
+            <CuteCat pose="wave" />
+          </div>
           <p className="map-caption">FOODLOG MAP · TAIPEI CITY</p>
         </div>
       </div>
